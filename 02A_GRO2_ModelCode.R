@@ -93,9 +93,6 @@ save.image("GRO2.RDATA")
 # check output
 precis(groom_ulam,pars=c("a","sigma_d","sigma_gr","Rho_gr","Rho_d", "r_year","b_ibd","b_ped"),depth=4)
 
-warnings()
-
-
 # create trace plot
 pdf(paste0("traces_GRO2.pdf"), 
     width = 12, height = 8)
@@ -168,9 +165,6 @@ save.image("GRO2_PRIOR0-5.RDATA")
 
 # check output
 precis(groom_ulam,pars=c("a","sigma_d","sigma_gr","Rho_gr","Rho_d", "r_year","b_ibd","b_ped"),depth=4)
-
-warnings()
-
 
 # create trace plot
 pdf(paste0("traces_GRO2_PRIOR0-5.pdf"), 
@@ -245,9 +239,6 @@ save.image("GRO2_PRIOR1-1.RDATA")
 # check output
 precis(groom_ulam,pars=c("a","sigma_d","sigma_gr","Rho_gr","Rho_d", "r_year","b_ibd","b_ped"),depth=4)
 
-warnings()
-
-
 # create trace plot
 pdf(paste0("traces_GRO2_PRIOR1-1.pdf"), 
     width = 12, height = 8)
@@ -320,9 +311,6 @@ save.image("GRO2_PRIOR-1-1.RDATA")
 
 # check output
 precis(groom_ulam,pars=c("a","sigma_d","sigma_gr","Rho_gr","Rho_d", "r_year","b_ibd","b_ped"),depth=4)
-
-warnings()
-
 
 # create trace plot
 pdf(paste0("traces_GRO2_PRIOR-1-1.pdf"), 
