@@ -162,7 +162,7 @@ pdf("GRO1-PRO1_ContrastIBD-PED.pdf",
 par(mfrow = c(1,2), mar = c(4,4.5,3,0), oma = c(0,0,2,0))
 # set up empty plot
 plot(rel_cont_groom, ylab = "", xlab = "", las = 1, yaxt = "n", xaxt = "n", bty = "n",
-     ylim = c(0,0.8), xlim = range(rel_cont_groom), type = "n", cex.axis = 1, main = "grooming")
+     ylim = c(0,0.8), xlim = c(-3,3), type = "n", cex.axis = 1, main = "grooming")
 # add median line of contrast distribution
 abline(v = median(rel_cont_groom), col = "#2B562C", lty = 2)
 # add white rectangles to make percentages visible
@@ -197,7 +197,7 @@ abline(v = median(rel_cont_prox), col = "#2B562C", lty = 2)
 # add white rectangles to make percentages visible
 rect(xleft = -0.3, ybottom = -0.012, xright = 0.3, ytop = 0.125, col = "white", border = NA)
 # add zero-line
-abline(v = 0, col = "grey70", lty = 3)
+abline(v = 0, col = "grey35", lty = 3)
 # add contrast distribution
 dens(rel_cont_prox,lwd=3,col="#2B562C",add = T)
 # add labels for reference
