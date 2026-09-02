@@ -82,6 +82,8 @@ for(j in c("gro_0_0.5","prox_0_0.5","gro_0_5","prox_0_5","gro_1_1","prox_1_1","g
     d_prior <- density(p$prior)
     # sample posterior distribution
     d_post  <- density(p$post)
+    # define limits for x-axis
+    x_lim <- max(abs(range(d_prior$x, d_post$x)))
     
     # create empty plot panel
     plot(
@@ -92,7 +94,7 @@ for(j in c("gro_0_0.5","prox_0_0.5","gro_0_5","prox_0_5","gro_1_1","prox_1_1","g
       las = 1,
       yaxt = "n", xaxt = "n", bty = "n",
       ylim = range(0, d_prior$y, d_post$y),
-      xlim = range(0, d_prior$x, d_post$x),
+      xlim = c(-x_lim, x_lim),
       type = "n",
     )
     # add information on % of posterior draws below zero
@@ -111,7 +113,7 @@ for(j in c("gro_0_0.5","prox_0_0.5","gro_0_5","prox_0_5","gro_1_1","prox_1_1","g
       mtext(2, text = "density", line = 2.5, outer = TRUE)
     }
     # indicate zero-line
-    abline(v = 0, col = "grey70", lty = 3)
+    abline(v = 0, col = "grey35", lty = 3)
     # add prior distribution
     curve(dnorm(x, priors[j, "mean"], priors[j, "variance"]),
           lwd = 3, col = "#C5AE3C", add = TRUE)
@@ -166,7 +168,7 @@ abline(v = median(rel_cont_groom), col = "#2B562C", lty = 2)
 # add white rectangles to make percentages visible
 rect(xleft = -0.3, ybottom = -0.012, xright = 0.3, ytop = 0.125, col = "white", border = NA)
 # add zero-line
-abline(v = 0, col = "grey70", lty = 3)
+abline(v = 0, col = "grey35", lty = 3)
 # add contrast distribution
 dens(rel_cont_groom,lwd=3,col="#2B562C",add = T)
 # add labels for reference
@@ -189,7 +191,7 @@ box()
 par(mar = c(4,1.5,3,3))
 # set up empty plot
 plot(rel_cont_prox, ylab = "", xlab = "", las = 1, yaxt = "n", xaxt = "n", bty = "n",
-     ylim = c(0,0.8), xlim = range(rel_cont_prox), type = "n", cex.axis = 1, main = "proximity")
+     ylim = c(0,0.8), xlim = c(-3,3), type = "n", cex.axis = 1, main = "proximity")
 # add median line of contrast distribution
 abline(v = median(rel_cont_prox), col = "#2B562C", lty = 2)
 # add white rectangles to make percentages visible
