@@ -330,7 +330,8 @@ groom_empty <- ulam(
 print((Sys.time()-starttime))
 
 
-
+# run cross validation for all combinations
+compare(groom_ibd_ped, groom_ibd, groom_ped, groom_empty, func = PSIS)
 
 
 # save image with results
