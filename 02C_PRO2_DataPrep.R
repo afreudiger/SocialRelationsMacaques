@@ -7,8 +7,16 @@ prepare_prox_data <- function(file = "Proximity_MatPatFullCertain.RDATA") {
   data <- e$data
 
   # prepare the data
+  # Create a single consistent ID mapping
+  # This ensures that individual A will always have the same index,
+  # no matter if it appears in id1 or id2
+  # This is important, so that the model identifies the individuals correctly,
+  # independent of their position within the dyad
+  # this vector needs to be created once and then used during data frame creation, to ensure that the IDs are matched with the same vector!
+  all_ids <- levels(factor(c(data$focal_id, data$partner_id)))
+
   dat <- list(
-    y = data$groom_dir, # directed grooming interactions
+    y = data$prox_count, # number of shared proximity scans
     logh = log(data$hrs_both_pres), # observation hours during which both individuals were present
     ibd_sqrt = data$ibd_sqrt, # r_IBD, sqrt-transformed
     ped_sqrt = data$ped_sqrt, # r_PED, sqrt-transformed
@@ -16,26 +24,12 @@ prepare_prox_data <- function(file = "Proximity_MatPatFullCertain.RDATA") {
     n_kinline = length(unique(data$kinline)), # number of unique kinlines in dataset
     year_id = as.integer(data$year_fac), # observation year as factor
     n_year = length(unique(data$year_fac)), # number of unique observation years in dataset
-    groomer_id = as.integer(data$groomer_id), # ID of groomer
-    groomee_id = as.integer(data$groomee_id), # ID of groomee
+    id1 = match(data$focal_id, all_ids), # ID of focal
+    id2 = match(data$partner_id, all_ids), # ID of partner
     dyad_id = as.integer(data$dyad_sorted), # ID of dyad (undirected)
-    N_id = length(unique(data$groomer_id)) # number of unique IDs in dataset
+    n_ids = length(all_ids), # number of unique IDs in dataset
+    n_dyads = length(unique(data$dyad_sorted)) # number of unique dyad IDs in dataset
   )
-
-  pos_in_dyad <- rep(NA,length(dat$y)) # initialise an empty vector of NAs with the same length as the outcome data to store positions (1 or 2)
-  dyad_str <- as.character(data$dyad_sorted) # ensure the sorted dyad IDs are treated as characters so they can be split textually
-  for ( i in 1:length(pos_in_dyad) ) { # loop through every single observation in dataset
-    dds <- strsplit(dyad_str[i],"_")[[1]] # split the dyad string at the underscore. dds[1] becomes the first ID, dds[2] becomes the second ID
-    ids <- as.character(data$groomer_id[i]) # get the ID of the current actor (the groomer) for this specific row and convert it to a string
-    if ( ids == dds[1] ) { # check if the current groomer matches the ID that was sorted into the FIRST position of the dyad
-      pos_in_dyad[i] <- 1 # if yes, assign them to position 1 for this row
-    } else {
-      pos_in_dyad[i] <- 2 # if no, assign them to position 2
-    }
-  }
-
-  dat$groomer_in_dyad <- pos_in_dyad # assign the newly calculated position vector (1 or 2) as a new column in your main data frame
-  dat$N_dyads <- length(unique(dat$dyad_id)) # number of unique dyad IDs in dataset
 
   dat
 }
