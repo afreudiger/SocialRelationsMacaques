@@ -35,6 +35,7 @@ The code is organised so that each model has **one data prep file** and **one mo
 
 | Step | File | Content |
 |------|------|---------|
+| Prior predictive checks | `00_PriorPredictiveSimulations.R` | prior predictive simulation for GRO1 and PRO1 |
 | Data prep | `01A_GRO1_DataPrep.R`, `01C_PRO1_DataPrep.R` | `prepare_groom_data()`, `prepare_prox_data()` for GRO1 and PRO1 |
 | | `02A_GRO2_DataPrep.R`, `02C_PRO2_DataPrep.R` | data prep for GRO2 and PRO2 |
 | | `03A_GRO3_DataPrep.R`, `03C_PRO3_DataPrep.R` | data prep for GRO3 and PRO3 |
