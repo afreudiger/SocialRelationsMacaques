@@ -7,44 +7,19 @@
 # load required library
 library(rethinking) # v2.44
 
-# load data
-load("GroomDir_AllCertain.RDATA")
+# load functions
+source("01A_GRO1_DataPrep.R") # defines prepare_groom_data()
 
 # prepare the data
-dat <- list(
-  y = data$groom_dir, # directed grooming interactions
-  logh = log(data$hrs_both_pres), # observation hours during which both individuals were present
-  ibd_sqrt = data$ibd_sqrt, # r_IBD, sqrt-transformed
-  ped_sqrt = data$ped_sqrt, # r_PED, sqrt-transformed
-  ped_idx = as.integer(data$ped_fac), # r_PED as index (facotr)
-  n_ped = length(unique(data$ped_fac)), # number of unique r_PED index levels
-  kinline = as.integer(data$kinline), # kinline
-  n_kinline = length(unique(data$kinline)), # number of unique kinlines in dataset
-  year_id = as.integer(data$year_fac), # observation year as factor
-  n_year = length(unique(data$year_fac)), # number of unique observation years in dataset
-  groomer_id = as.integer(data$groomer_id), # ID of groomer
-  groomee_id = as.integer(data$groomee_id), # ID of groomee
-  dyad_id = as.integer(data$dyad_sorted), # ID of dyad (undirected)
-  N_id = length(unique(data$groomer_id)) # number of unique IDs in dataset
-)
+dat <- prepare_groom_data("GroomDir_AllCertain.RDATA") # run the data loading function, which returns the list of data that ulam() needs
 
-pos_in_dyad <- rep(NA,length(dat$y)) # initialise an empty vector of NAs with the same length as the outcome data to store positions (1 or 2)
-dyad_str <- as.character(data$dyad_sorted) # ensure the sorted dyad IDs are treated as characters so they can be split textually
-for ( i in 1:length(pos_in_dyad) ) { # loop through every single observation in dataset
-  dds <- strsplit(dyad_str[i],"_")[[1]] # split the dyad string at the underscore. dds[1] becomes the first ID, dds[2] becomes the second ID
-  ids <- as.character(data$groomer_id[i]) # get the ID of the current actor (the groomer) for this specific row and convert it to a string
-  if ( ids == dds[1] ) { # check if the current groomer matches the ID that was sorted into the FIRST position of the dyad
-    pos_in_dyad[i] <- 1 # if yes, assign them to position 1 for this row
-  } else {
-    pos_in_dyad[i] <- 2 # if no, assign them to position 2
-  }
-}
+# add an index variable for r_PED
+e <- new.env() # create a separate environment so the global one stays clean
+load("GroomDir_AllCertain.RDATA", envir = e) # load the data into the separate environment
+dat$ped_idx = as.integer(data$ped_fac), # r_PED as index (factor)
+stopifnot(length(dat$ped_idx) == length(dat$y)) # stop if the new column does not have one value per observation
+rm(e) # remove the separate environment
 
-dat$groomer_in_dyad <- pos_in_dyad # assign the newly calculated position vector (1 or 2) as a new column in your main data frame
-dat$N_dyads <- length(unique(dat$dyad_id)) # number of unique dyad IDs in dataset
-
-
-##### PRIOR FOR R_IBD AND R_PED: NORMAL(0,0.5)
 # run ulam model
 (starttime = Sys.time())
 groom_ulam <- ulam(
