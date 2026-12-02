@@ -12,7 +12,7 @@ The analyses test how well two measures of relatedness, genomic relatedness (r<s
 | **PRO1** | shared proximity counts | slopes of r<sub>IBD</sub> and r<sub>PED</sub>, kinline intercept, random effects of year, dyad and individual (symmetric), random slopes within individual |
 | **GRO2 / PRO2** | as GRO1 / PRO1 | intercepts and slopes stratified by kinline |
 | **GRO3 / PRO3** | as GRO1 / PRO1 | intercepts and slopes stratified by dyad sex combination, plus intercepts for the sex of both members of the dyad |
-| **GRO1 (extended pedigree)** | directed grooming counts | as GRO1, with r<sub>PED</sub> based on the extended pedigree |
+| **GRO1 additions** | directed grooming counts | additional GRO1 models |
 
 All models use the log of the observation hours during which both individuals were present as an offset.
 
