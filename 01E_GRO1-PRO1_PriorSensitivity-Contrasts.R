@@ -9,8 +9,13 @@
 # load required library
 library(rethinking) # v2.44
 
-# load prior specifications
-source("01_PriorSpecs.R") # defines prior_specs: mean and sd of the priors for b_ibd and b_ped
+# define different prior specifications for b_ibd and b_ped
+prior_specs <- list(
+  default = list(prior_b_mu =  0, prior_b_sd = 0.5),
+  wide    = list(prior_b_mu =  0, prior_b_sd = 5),
+  pos     = list(prior_b_mu =  1, prior_b_sd = 1),
+  neg     = list(prior_b_mu = -1, prior_b_sd = 1)
+)
 
 # define models and prior specifications
 models <- c("GRO1","PRO1") # names of the models
