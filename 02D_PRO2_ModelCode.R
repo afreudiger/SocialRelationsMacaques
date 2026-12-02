@@ -27,7 +27,6 @@ fit_pro2 <- function(dat, priors, chains = 4, cores = 4, iter = 2000) {
       + logh # offset: observation effort
       + b_ibd[kinline] * ibd_sqrt # slope for r_IBD, stratified by kinline
       + b_ped[kinline] * ped_sqrt # slope for r_PED, stratified by kinline
-      + b_kinline[kinline] # intercept of kinline
       + r_year[year_id] # random effect of year
       + sigma_dyad*(r_d[dyad_id]) # symmetric random effect of dyad ID
       + 0.5*sigma_id*(r_id[id1] + r_id[id2]) # symmetric individual random effects for both members of the pair
@@ -71,7 +70,7 @@ for (nm in names(prior_specs)) { # loop through the names of all prior specifica
   fit <- fit_pro2(dat, prior_specs[[nm]]) # fit the model using the data and the one prior specification belonging to the current name
   
   # save the fitted model
-  saveRDS(fit, file.path("output", paste0("PRO2_", nm, ".rds"))) # save only the model object (not the whole workspace) as GRO1_<name>.rds in the output folder
+  saveRDS(fit, file.path("output", paste0("PRO2_", nm, ".rds"))) # save only the model object (not the whole workspace) as PRO1_<name>.rds in the output folder
   
   # create trace plot
   pdf(file.path("output", paste0("traces_PRO2_", nm, ".pdf")), # open a pdf file named after the current prior specification
