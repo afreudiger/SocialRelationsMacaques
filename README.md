@@ -38,8 +38,8 @@ The code is organised so that each model has **one data prep file** and **one mo
 | Data prep | `01A_GRO1_DataPrep.R`, `01C_PRO1_DataPrep.R` | `prepare_groom_data()`, `prepare_prox_data()` for GRO1 and PRO1 |
 | | `02A_GRO2_DataPrep.R`, `02C_PRO2_DataPrep.R` | data prep for GRO2 and PRO2 |
 | | `03A_GRO3_DataPrep.R`, `03C_PRO3_DataPrep.R` | data prep for GRO3 and PRO3 |
-| Models | `01A_GRO1_ModelCode.R`, `01D_PRO1_ModelCode.R`, `01A_GRO1_ExtendedPedigree.R`, `01A_GRO1_CentredIBD.R`, `01A_GRO1_InteractionIBD-PED.R`, `02B_GRO2_ModelCode.R`, `02D_PRO2_ModelCode.R`, `03B_GRO3_ModelCode.R`, `03D_PRO2_ModelCode.R` | GRO1, PRO1, GRO1 with extended r_PED, GRO1 with centred IBD, GRO1 with interacxtion r_IBD*r_PED, GRO2, PRO2, GRO3, PRO3 |
-| Prior sensitivity and contrasts | `01E_GRO1_ModelCode.R`, `02E_GRO1_ModelCode.R`, `03E_GRO1_ModelCode.R` | sensitivity plots and contrast plots, one script per model pair (GRO1/PRO1, GRO2/PRO2, GRO3/PRO3) |
+| Models | `01A_GRO1_ModelCode.R`, `01D_PRO1_ModelCode.R`, `01H_GRO1_ExtendedPedigree.R`, `01I_GRO1_CentredIBD.R`, `01J_GRO1_InteractionIBD-PED.R`, `02B_GRO2_ModelCode.R`, `02D_PRO2_ModelCode.R`, `03B_GRO3_ModelCode.R`, `03D_PRO2_ModelCode.R` | GRO1, PRO1, GRO1 with extended r_PED, GRO1 with centred IBD, GRO1 with interacxtion r_IBD*r_PED, GRO2, PRO2, GRO3, PRO3 |
+| Prior sensitivity and contrasts | `01E_GRO1-PRO1_PriorSensitivity-Contrasts.R`, `02E_GRO2-PRO2_PriorSensitivity-Contrasts.R`, `03E_GRO3-PRO3_PriorSensitivity-Contrasts.R` | sensitivity plots and contrast plots, one script per model pair (GRO1/PRO1, GRO2/PRO2, GRO3/PRO3) |
 | Results plotting | `01F_GRO1-PRO1_ResultsPlot.R`, | predicted counts across the r<sub>IBD</sub> and r<sub>PED</sub> space for GRO1 and PRO1 |
 
 > The data prep files of different models define functions with the same name (for example `prepare_groom_data()`). Run each model script in a fresh R session, or do not source several of them in the same session.
