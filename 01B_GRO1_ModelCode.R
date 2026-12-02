@@ -19,7 +19,7 @@ prior_specs <- list(
 )
 
 # save model code in function
-fit_gro1 <- function(dat, priors, chains = 4, cores = 4, iter = 2000, ...) {
+fit_gro1 <- function(dat, priors, chains = 4, cores = 4, iter = 2000) {
   ulam(
     alist(
       y ~ poisson(lambda), # likelihood function for count data
