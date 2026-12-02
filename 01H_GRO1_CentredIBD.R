@@ -14,7 +14,7 @@ source("01B_GRO1_Model.R") # defines prior_specs and fit_gro1()
 # prepare the data
 dat <- prepare_groom_data("GroomDir_AllCertain.RDATA") # run the data loading function, which returns the list of data that ulam() needs
 
-# replace r_PED by the r_PED based on the extended pedigree
+# replace r_IBD by the centred r_IBD
 e <- new.env() # create a separate environment so the global one stays clean
 load("GroomDir_AllCertain.RDATA", envir = e) # load the data into the separate environment
 dat$ibd_sqrt <- e$data$ibd_cent_sqrt, # r_IBD, sqrt-transformed
